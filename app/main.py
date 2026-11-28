@@ -7,7 +7,7 @@ from aiogram.client.session.aiohttp import AiohttpSession
 from aiogram.filters import Command
 from aiogram.types import KeyboardButton, Message, ReplyKeyboardMarkup
 from dotenv import load_dotenv
-from handlers.routes import router
+from app.handlers.routes import router
 
 load_dotenv(Path(__file__).resolve().parent / ".env")
 
