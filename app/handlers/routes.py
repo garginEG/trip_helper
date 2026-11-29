@@ -23,4 +23,24 @@ async def proccess_name(message: Message, state: FSMContext):
                          parse_mode = 'HTML')
     await state.set_state(Form.age)
 
+@router.message(Form.age, F.text)
+async def proccess_bio(message: Message, state: FSMContext):
+    await state.update_data(age=message.text)
+    await message.answer('Введите количество человек и предпочтения по отдыху',
+                         parse_mode = 'HTML')
+    await state.set_state(Form.bio)
+
+@router.message(Form.bio, F.text)
+async def proccess_desired_place(message: Message, state: FSMContext):
+    await state.update_data(bio=message.text)
+    await message.answer('Введите город, в котором хотите отдохнуть',
+                         parse_mode = 'HTML')
+    await state.set_state(Form.desired_place)
+
+@router.message(Form.desired_place, F.text)
+async def proccess_budget(message: Message, state: FSMContext):
+    await state.update_data(desired_place=message.text)
+    await message.answer('Введите ваш полный бюджет на поездку',
+                         parse_mode = 'HTML')
+    await state.set_state(Form.budget)
 

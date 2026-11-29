@@ -5,3 +5,5 @@ class Form(StatesGroup):
     name = State()
     age = State()
     bio = State()
+    desired_place = State()
+    budget = State()
