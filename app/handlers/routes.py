@@ -31,6 +31,7 @@ async def proccess_bio(message: Message, state: FSMContext):
 
     if int(message.text) < 1 or int (message.text) > 100:
         await message.answer('Возраст должен быть от 1 до 100')
+        return
     
     await state.update_data(age=int(message.text))
     await message.answer('Введите количество человек и предпочтения по отдыху',
@@ -46,6 +47,14 @@ async def proccess_desired_place(message: Message, state: FSMContext):
 
 @router.message(Form.desired_place, F.text)
 async def proccess_budget(message: Message, state: FSMContext):
+    if not message.text.isdigit():
+            await message.answer('Бюджет должен быть числом')
+            return
+    
+    if int(message.text) <= 0:
+        await message.answer('Бюджет не может быть равен нулю')
+        return
+    
     await state.update_data(desired_place=message.text)
     await message.answer('Введите ваш полный бюджет на поездку',
                          parse_mode = 'HTML')
