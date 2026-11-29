@@ -1,15 +1,9 @@
-from aiogram import Router , F
+from aiogram import F, Router
 from aiogram.filters import Command
-from aiogram.types import (Message , 
-                           ReplyKeyboardMarkup , 
-                           KeyboardButton ,
-                           CallbackQuery ,  
-                           InlineKeyboardMarkup ,
-                           InlineKeyboardButton
-                           )
+from aiogram.fsm.context import FSMContext
+from aiogram.types import Message
 
 from forms.user import Form
-from aiogram.fsm.context import FSMContext
 
 router = Router()
 
@@ -28,3 +22,5 @@ async def proccess_name(message: Message, state: FSMContext):
     await message.answer('Введите ваш возраст:',
                          parse_mode = 'HTML')
     await state.set_state(Form.age)
+
+
