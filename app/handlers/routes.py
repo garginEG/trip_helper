@@ -3,7 +3,7 @@ from aiogram.filters import Command
 from aiogram.fsm.context import FSMContext
 from aiogram.types import Message
 
-from forms.user import Form
+from app.forms.user import Form
 
 router = Router()
 
