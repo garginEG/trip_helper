@@ -25,7 +25,14 @@ async def proccess_name(message: Message, state: FSMContext):
 
 @router.message(Form.age, F.text)
 async def proccess_bio(message: Message, state: FSMContext):
-    await state.update_data(age=message.text)
+    if not message.text.isdigit():
+        await message.answer('Возраст должен быть числом')
+        return
+
+    if int(message.text) < 1 or int (message.text) > 100:
+        await message.answer('Возраст должен быть от 1 до 100')
+    
+    await state.update_data(age=int(message.text))
     await message.answer('Введите количество человек и предпочтения по отдыху',
                          parse_mode = 'HTML')
     await state.set_state(Form.bio)
