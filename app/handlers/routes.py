@@ -18,13 +18,6 @@ async def start(message: Message, state: FSMContext):
 
 @router.message(Form.name, F.text)
 async def proccess_name(message: Message, state: FSMContext):
-    if not message.text.isdigit():
-            await message.answer('Возраст должен быть числом')
-            return
-    
-    if int(message.text) < 1 or int (message.text) > 100:
-        await message.answer('Возраст должен быть от 1 до 100')
-        return
     await state.update_data(name=message.text)
     await message.answer('Введите ваш возраст:',
                          parse_mode = 'HTML')
@@ -32,6 +25,13 @@ async def proccess_name(message: Message, state: FSMContext):
 
 @router.message(Form.age, F.text)
 async def proccess_bio(message: Message, state: FSMContext):
+    if not message.text.isdigit():
+                await message.answer('Возраст должен быть числом')
+                return
+        
+    if int(message.text) < 1 or int (message.text) > 100:
+        await message.answer('Возраст должен быть от 1 до 100')
+        return
     
     await state.update_data(age=int(message.text))
     await message.answer('Введите количество человек и предпочтения по отдыху',
@@ -47,25 +47,33 @@ async def proccess_desired_place(message: Message, state: FSMContext):
 
 @router.message(Form.desired_place, F.text)
 async def proccess_budget(message: Message, state: FSMContext):
-    if not message.text.isdigit():
-            await message.answer('Бюджет должен быть числом')
-            return
-    
-    if int(message.text) <= 0:
-        await message.answer('Бюджет не может быть равен нулю')
-        return
-    
     await state.update_data(desired_place=message.text)
     await message.answer('Введите ваш полный бюджет на поездку',
                          parse_mode = 'HTML')
     await state.set_state(Form.budget)
 
+@router.message(Form.budget, F.text)
+async def process_budget(message: Message, state: FSMContext):
+
+    if not message.text.isdigit():
+        await message.answer('Бюджет должен быть числом')
+        return
+
+    if int(message.text) <= 0:
+        await message.answer('Бюджет должен быть больше нуля')
+        return
+
+    await state.update_data(budget=int(message.text))
 
     data = await state.get_data()
-    name = data['name']
-    age = data['age']
-    bio = data['bio']
-    desired_place = data['desired_place']
-    budget = data['budget']
 
-    await message.answer(f'Анкета готова! \n Имя: {name} \n Возраст: {age} \n Предпочтения: {bio} \n Город: {desired_place} \n Бюджет: {budget} ')
+    await message.answer(
+        f"Анкета готова!\n"
+        f"Имя: {data['name']}\n"
+        f"Возраст: {data['age']}\n"
+        f"Предпочтения: {data['bio']}\n"
+        f"Город: {data['desired_place']}\n"
+        f"Бюджет: {data['budget']}"
+    )
+
+    await state.clear()
