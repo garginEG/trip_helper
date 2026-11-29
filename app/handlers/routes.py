@@ -18,6 +18,13 @@ async def start(message: Message, state: FSMContext):
 
 @router.message(Form.name, F.text)
 async def proccess_name(message: Message, state: FSMContext):
+    if not message.text.isdigit():
+            await message.answer('Возраст должен быть числом')
+            return
+    
+    if int(message.text) < 1 or int (message.text) > 100:
+        await message.answer('Возраст должен быть от 1 до 100')
+        return
     await state.update_data(name=message.text)
     await message.answer('Введите ваш возраст:',
                          parse_mode = 'HTML')
@@ -25,13 +32,6 @@ async def proccess_name(message: Message, state: FSMContext):
 
 @router.message(Form.age, F.text)
 async def proccess_bio(message: Message, state: FSMContext):
-    if not message.text.isdigit():
-        await message.answer('Возраст должен быть числом')
-        return
-
-    if int(message.text) < 1 or int (message.text) > 100:
-        await message.answer('Возраст должен быть от 1 до 100')
-        return
     
     await state.update_data(age=int(message.text))
     await message.answer('Введите количество человек и предпочтения по отдыху',
@@ -60,3 +60,12 @@ async def proccess_budget(message: Message, state: FSMContext):
                          parse_mode = 'HTML')
     await state.set_state(Form.budget)
 
+
+    data = await state.get_data()
+    name = data['name']
+    age = data['age']
+    bio = data['bio']
+    desired_place = data['desired_place']
+    budget = data['budget']
+
+    await message.answer(f'Анкета готова! \n Имя: {name} \n Возраст: {age} \n Предпочтения: {bio} \n Город: {desired_place} \n Бюджет: {budget} ')
