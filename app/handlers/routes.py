@@ -1,15 +1,27 @@
 from aiogram import F, Router
 from aiogram.filters import Command
 from aiogram.fsm.context import FSMContext
-from aiogram.types import Message
+from aiogram.types import (Message,
+                           CallbackQuery)
 
 from app.forms.user import Form
 
 router = Router()
 
+@router.callback_query(F.data == 'start_form')
+async def process_form_button(callback: CallbackQuery, state: FSMContext):
+    await callback.answer()
 
-@router.message(Command('start'))
-async def start(message: Message, state: FSMContext):
+    if not isinstance(callback.message, Message):
+        return
+
+    await callback.message.answer('Напишите ваше имя:')
+
+    await state.set_state(Form.name)
+
+
+@router.message(Command('form'))
+async def start_form(message: Message, state: FSMContext):
     await message.answer(
         'Напишите ваше имя:',
         parse_mode='HTML'
