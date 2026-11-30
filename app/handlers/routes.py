@@ -21,7 +21,7 @@ async def proccess_name(message: Message, state: FSMContext):
     await state.update_data(name=message.text)
     await message.answer('Введите ваш возраст:',
                          parse_mode = 'HTML')
-    await state.set_state(Form.age)
+    await state.set_state(Form.age) 
 
 @router.message(Form.age, F.text)
 async def proccess_bio(message: Message, state: FSMContext):
