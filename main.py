@@ -6,7 +6,8 @@ from aiogram import Bot, Dispatcher
 from aiogram.client.session.aiohttp import AiohttpSession
 from dotenv import load_dotenv
 
-from app.handlers.routes import router
+from app.bot.start import router as start_router
+from app.handlers.routes import router as form_router
 
 load_dotenv(Path(__file__).resolve().parent / ".env")
 
@@ -16,7 +17,8 @@ if not BOT_TOKEN:
     raise RuntimeError("Не найден BOT_TOKEN в файле .env")
 
 dp = Dispatcher()
-dp.include_router(router)
+dp.include_router(start_router)
+dp.include_router(form_router)
 
 
 async def main():
