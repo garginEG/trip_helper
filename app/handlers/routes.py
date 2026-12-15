@@ -19,10 +19,13 @@ async def init_db():
     async with aiosqlite.connect(DB_NAME) as db:
         await db.execute('''
             CREATE TABLE IF NOT EXISTS users (
-            id INTEGER PRIMARY KEY,
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            telegram_id INTEGER,
             name TEXT,
-            price INTEGER,
-            quantity INTEGER
+            age INTEGER,
+            bio TEXT,
+            desired_place TEXT,
+            budget INTEGER
             )
         ''')
         await db.commit()
@@ -99,6 +102,17 @@ async def process_budget(message: Message, state: FSMContext):
     await state.update_data(budget=int(message.text))
 
     data = await state.get_data()
+
+    async with aiosqlite.connect(DB_NAME) as db:
+        await db execute(
+            '''
+            INSERT INTO users ( name , age , bio , desired_place , budget)
+            VALUES (? , ? , ? , ? , ?)
+            ''',
+            ( data['name'], data['age'], data['bio'], data['desired_place'], data['budget'])
+        )
+
+        await db.commit()
 
     await message.answer(
         f"Анкета готова!\n"
