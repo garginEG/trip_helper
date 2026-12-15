@@ -5,8 +5,21 @@ from aiogram.types import (Message,
                            CallbackQuery)
 
 from app.forms.user import Form
+import aiosqlite
+
+
 
 router = Router()
+
+
+
+DB_NAME = 'travel_EG.sql'
+
+async def init_db():
+    async with aiosqlite.connect(DB_NAME) as db:
+        await db.execute()
+
+
 
 @router.callback_query(F.data == 'start_form')
 async def process_form_button(callback: CallbackQuery, state: FSMContext):
