@@ -100,16 +100,16 @@ async def process_budget(message: Message, state: FSMContext):
         return
 
     await state.update_data(budget=int(message.text))
-
+    telegram_id = message.from_user.id
     data = await state.get_data()
 
     async with aiosqlite.connect(DB_NAME) as db:
-        await db execute(
+        await db.execute(
             '''
-            INSERT INTO users ( name , age , bio , desired_place , budget)
-            VALUES (? , ? , ? , ? , ?)
+            INSERT INTO users (telegram_id, name , age , bio , desired_place , budget)
+            VALUES (?, ? , ? , ? , ? , ?)
             ''',
-            ( data['name'], data['age'], data['bio'], data['desired_place'], data['budget'])
+            (telegram_id, data['name'], data['age'], data['bio'], data['desired_place'], data['budget'])
         )
 
         await db.commit()

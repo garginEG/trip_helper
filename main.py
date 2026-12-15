@@ -7,7 +7,7 @@ from aiogram.client.session.aiohttp import AiohttpSession
 from dotenv import load_dotenv
 
 from app.bot.start import router as start_router
-from app.handlers.routes import router as form_router
+from app.handlers.routes import router as form_router, init_db
 
 load_dotenv(Path(__file__).resolve().parent / ".env")
 
@@ -22,6 +22,7 @@ dp.include_router(form_router)
 
 
 async def main():
+    await init_db()
     session = AiohttpSession(
         proxy="http://127.0.0.1:10809"
     )
