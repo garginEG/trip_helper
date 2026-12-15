@@ -17,7 +17,15 @@ DB_NAME = 'travel_EG.sql'
 
 async def init_db():
     async with aiosqlite.connect(DB_NAME) as db:
-        await db.execute()
+        await db.execute('''
+            CREATE TABLE IF NOT EXISTS users (
+            id INTEGER PRIMARY KEY,
+            name TEXT,
+            price INTEGER,
+            quantity INTEGER
+            )
+        ''')
+        await db.commit()
 
 
 
