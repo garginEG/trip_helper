@@ -1,17 +1,15 @@
-# Секреты и настройки
-.env
-.env.*
+# Local databases
+travel_EG.sql
+*.db
+*.sqlite
+*.sqlite3
 
 # Python
 __pycache__/
 *.py[cod]
-
-# Виртуальное окружение
 .venv/
 venv/
 
-# база данных
-*.sql
-*.db
-*.sqlite
-*.sqlite3
+# Secrets
+.env
+.env.*
