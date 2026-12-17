@@ -9,3 +9,9 @@ __pycache__/
 # Виртуальное окружение
 .venv/
 venv/
+
+# база данных
+*.sql
+*.db
+*.sqlite
+*.sqlite3
