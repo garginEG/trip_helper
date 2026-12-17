@@ -2,12 +2,24 @@ from aiogram import Router
 from aiogram.filters import Command
 from aiogram.fsm.context import FSMContext
 from aiogram.types import (
-    Message,
-    InlineKeyboardMarkup,
     InlineKeyboardButton,
+    InlineKeyboardMarkup,
+    Message,
+    ReplyKeyboardMarkup,
+    KeyboardButton
 )
 
 router = Router()
+
+def get_main_replay_keyboard():
+    reply_keyboard = ReplyKeyboardMarkup(
+        keyboard=[
+            [KeyboardButton(text='Что умеет Travel helper?')]
+            [KeyboardButton(text='Моя анкета')],[KeyboardButton(text='О боте')]
+        ],
+        resize_keyboard=True
+    )
+    return reply_keyboard
 
 
 def get_form_inline_markup():

@@ -5,6 +5,7 @@ from aiogram.types import (Message,
                            CallbackQuery)
 
 from app.forms.user import Form
+from app.bot.start import get_main_replay_keyboard
 import aiosqlite
 
 
@@ -120,7 +121,8 @@ async def process_budget(message: Message, state: FSMContext):
         f"Возраст: {data['age']}\n"
         f"Предпочтения: {data['bio']}\n"
         f"Город: {data['desired_place']}\n"
-        f"Бюджет: {data['budget']}"
+        f"Бюджет: {data['budget']}",
+        reply_markup=get_main_replay_keyboard()
     )
 
     await state.clear()
