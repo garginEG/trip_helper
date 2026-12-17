@@ -14,7 +14,7 @@ router = Router()
 
 
 
-DB_NAME = 'travel_EG.sql'
+DB_NAME = 'travel_EG.db'
 
 async def init_db():
     async with aiosqlite.connect(DB_NAME) as db:
